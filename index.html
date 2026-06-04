@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Agent Workflow Visualizer</title>
+    <meta
+      name="description"
+      content="AI Agent 新闻自动化与飞书智能体项目可视化展示网站。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-labelledby="pageTitle">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">AI Agent Project Visualizer</p>
+            <h1 id="pageTitle">AI 新闻自动化与飞书智能体</h1>
+          </div>
+          <div class="status-strip" aria-label="Workflow status">
+            <span class="status-dot"></span>
+            <span>n8n self-hosted</span>
+            <span>Daily automation</span>
+            <span>Feishu Agent</span>
+          </div>
+        </div>
+
+        <section class="hero-grid" aria-label="Interactive workflow overview">
+          <div class="canvas-panel">
+            <div class="canvas-head">
+              <div>
+                <h2>工作流总览</h2>
+                <p>从多源新闻采集到模型摘要，再到飞书入库和机器人推送。</p>
+              </div>
+              <div class="mode-switch" role="tablist" aria-label="Workflow views">
+                <button class="mode-button active" type="button" data-view="news">新闻流</button>
+                <button class="mode-button" type="button" data-view="agent">智能体</button>
+                <button class="mode-button" type="button" data-view="ops">排障层</button>
+              </div>
+            </div>
+
+            <div class="flow-canvas" data-current-view="news">
+              <svg class="links" viewBox="0 0 900 620" aria-hidden="true">
+                <path class="main-link" d="M112 285 C165 170 190 120 230 120" />
+                <path class="main-link" d="M112 285 C170 245 190 245 230 245" />
+                <path class="main-link" d="M112 285 C170 335 190 370 230 370" />
+                <path class="main-link" d="M112 285 C168 420 190 495 230 495" />
+                <path class="main-link" d="M420 120 C455 120 470 260 500 300" />
+                <path class="main-link" d="M420 245 C455 245 470 280 500 300" />
+                <path class="main-link" d="M420 370 C455 370 470 320 500 300" />
+                <path class="main-link" d="M420 495 C455 495 470 345 500 300" />
+                <path class="main-link" d="M670 300 C690 300 700 300 720 300" />
+                <path class="main-link" d="M845 300 C860 300 872 300 888 300" />
+                <path class="tool-link" d="M548 350 C540 410 535 435 530 455" />
+                <path class="tool-link" d="M590 350 C610 420 640 450 680 470" />
+                <path class="tool-link" d="M630 350 C690 410 735 445 785 470" />
+              </svg>
+
+              <button class="node trigger selected" type="button" data-node="trigger">
+                <span class="node-icon clock-icon"></span>
+                <strong>Schedule Trigger</strong>
+                <span>每天自动启动</span>
+              </button>
+
+              <button class="node source source-a" type="button" data-node="sources">
+                <span class="node-icon rss-icon"></span>
+                <strong>多源新闻</strong>
+                <span>36Kr / 新智元 / 腾讯科技 / 量子位</span>
+              </button>
+              <button class="node source source-b" type="button" data-node="cleaning">
+                <span class="node-icon edit-icon"></span>
+                <strong>数据清洗</strong>
+                <span>字段标准化与文本清洗</span>
+              </button>
+              <button class="node source source-c" type="button" data-node="filter">
+                <span class="node-icon filter-icon"></span>
+                <strong>filter_today</strong>
+                <span>当天新闻过滤</span>
+              </button>
+              <button class="node source source-d" type="button" data-node="time">
+                <span class="node-icon time-icon"></span>
+                <strong>时间策略</strong>
+                <span>中国时区 / 7 天窗口</span>
+              </button>
+
+              <button class="node agent-node" type="button" data-node="agent">
+                <span class="node-icon agent-icon"></span>
+                <strong>AI Agent</strong>
+                <span>Prompt 编排与工具调用</span>
+              </button>
+
+              <button class="node model-node" type="button" data-node="models">
+                <span class="node-icon model-icon"></span>
+                <strong>LLM 模型层</strong>
+                <span>DeepSeek / Qwen / Ollama</span>
+              </button>
+              <button class="node tool-node bitable" type="button" data-node="bitable">
+                <span class="node-icon table-icon"></span>
+                <strong>飞书多维表格</strong>
+                <span>新闻入库</span>
+              </button>
+              <button class="node tool-node calendar" type="button" data-node="calendar">
+                <span class="node-icon calendar-icon"></span>
+                <strong>飞书日历</strong>
+                <span>未来 7 天日程</span>
+              </button>
+              <button class="node output-node" type="button" data-node="push">
+                <span class="node-icon globe-icon"></span>
+                <strong>飞书机器人</strong>
+                <span>interactive card 推送</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="detail-panel" aria-live="polite">
+            <p class="eyebrow">Selected module</p>
+            <h2 id="detailTitle">Schedule Trigger</h2>
+            <p id="detailSummary">
+              通过定时触发器启动每日 AI 新闻采集流程，将人工浏览和复制整理转为自动化执行。
+            </p>
+            <div class="detail-meta">
+              <div>
+                <span>角色</span>
+                <strong id="detailRole">入口层</strong>
+              </div>
+              <div>
+                <span>关键能力</span>
+                <strong id="detailMetric">定时执行</strong>
+              </div>
+            </div>
+            <ul id="detailList">
+              <li>支持每日定时拉取新闻源。</li>
+              <li>作为新闻流、Agent 流和推送流的统一起点。</li>
+              <li>减少手动触发，提高流程稳定性。</li>
+            </ul>
+          </aside>
+        </section>
+      </section>
+
+      <section class="strategy-section" aria-labelledby="strategyTitle">
+        <div class="section-title">
+          <p class="eyebrow">Design Strategy</p>
+          <h2 id="strategyTitle">控制策略与系统分层</h2>
+        </div>
+        <div class="strategy-grid">
+          <article class="strategy-card">
+            <span class="card-index">01</span>
+            <h3>入口控制</h3>
+            <p>使用 Schedule Trigger 负责每日自动执行，Chat Trigger 支持用户主动提问，形成定时任务与交互问答双入口。</p>
+          </article>
+          <article class="strategy-card">
+            <span class="card-index">02</span>
+            <h3>数据控制</h3>
+            <p>将多源 RSS 与 HTTP 数据统一清洗为标题、日期、内容、链接、媒体、创建时间，降低后续节点复杂度。</p>
+          </article>
+          <article class="strategy-card">
+            <span class="card-index">03</span>
+            <h3>模型控制</h3>
+            <p>通过 Prompt 模板约束输出结构，并在 DeepSeek、通义千问、Ollama 之间按成本、速度和稳定性切换。</p>
+          </article>
+          <article class="strategy-card">
+            <span class="card-index">04</span>
+            <h3>工具控制</h3>
+            <p>为 Agent 接入飞书多维表格、日历和机器人 Webhook，让模型不仅能生成文本，也能调用外部系统完成任务。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="evidence-section" aria-labelledby="impactTitle">
+        <div class="impact-board">
+          <div class="section-title">
+            <p class="eyebrow">Impact</p>
+            <h2 id="impactTitle">项目成果</h2>
+          </div>
+          <div class="impact-grid">
+            <div class="impact-item">
+              <strong>端到端闭环</strong>
+              <span>采集、清洗、过滤、摘要、入库、推送全部自动化。</span>
+            </div>
+            <div class="impact-item">
+              <strong>多模型架构</strong>
+              <span>支持 DeepSeek、Qwen、Ollama，适配云端与本地场景。</span>
+            </div>
+            <div class="impact-item">
+              <strong>飞书智能体</strong>
+              <span>具备聊天触发、日程查询、表格写入和机器人推送能力。</span>
+            </div>
+            <div class="impact-item">
+              <strong>稳定性沉淀</strong>
+              <span>形成权限、JSON、403、模型区域、Prompt 等排障经验。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-board">
+          <h2>技术栈</h2>
+          <div class="stack-list" aria-label="Technology stack">
+            <span>n8n</span>
+            <span>Docker</span>
+            <span>JavaScript</span>
+            <span>DeepSeek</span>
+            <span>Alibaba Qwen</span>
+            <span>Ollama</span>
+            <span>Feishu API</span>
+            <span>RSS / XML</span>
+            <span>HTTP Request</span>
+            <span>Interactive Card</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
